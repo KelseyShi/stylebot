@@ -8,6 +8,7 @@ import { apply as applyReadability } from '@stylebot/readability';
 import {
   applyStyles,
   toggleStylebot,
+  addDefaultStyle,
   toggleReadability,
   updateSelectorWithContextMenuSelector,
 } from './common';
@@ -33,6 +34,8 @@ const initChromeListener = (store: Store<State>): void => {
         if (!state.visible) {
           toggleStylebot(store, false);
         }
+      } else if (message.name === 'AddDefaultStyle') {
+        addDefaultStyle(store);
       } else if (message.name === 'GetIsStylebotOpen') {
         sendResponse(state.visible);
       } else if (message.name === 'TabUpdated') {

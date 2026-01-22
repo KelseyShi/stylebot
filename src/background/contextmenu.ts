@@ -6,6 +6,7 @@ import BackgroundPageUtils from './utils';
 const CONTEXT_MENU_ID = 'stylebot-contextmenu';
 const VIEW_OPTIONS_MENU_ITEM_ID = 'view-options';
 const STYLE_ELEMENT_MENU_ITEM_ID = 'style-element';
+const ADD_DEFAULT_STYLE_MENU_ITEM_ID = 'add-default-style';
 
 const ContextMenu = {
   init(): void {
@@ -22,6 +23,13 @@ const ContextMenu = {
       title: t('style_element'),
       parentId: CONTEXT_MENU_ID,
       id: STYLE_ELEMENT_MENU_ITEM_ID,
+    });
+
+    chrome.contextMenus.create({
+      contexts: ['all'],
+      title: t('add_default_style'),
+      parentId: CONTEXT_MENU_ID,
+      id: ADD_DEFAULT_STYLE_MENU_ITEM_ID,
     });
 
     chrome.contextMenus.create({
@@ -67,6 +75,15 @@ chrome.contextMenus.onClicked.addListener((info, tab) => {
         };
 
         chrome.tabs.sendMessage(tab.id, message);
+      }
+
+      break;
+
+    case ADD_DEFAULT_STYLE_MENU_ITEM_ID:
+      if (tab?.id) {
+        chrome.tabs.sendMessage(tab.id, {
+          name: 'AddDefaultStyle',
+        });
       }
 
       break;

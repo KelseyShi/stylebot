@@ -95,3 +95,24 @@ export const updateSelectorWithContextMenuSelector = ({
 }): void => {
   commit('setActiveSelector', state.contextMenuSelector);
 };
+
+export const addDefaultStyle = (store: Store<State>): void => {
+  const { state, dispatch } = store;
+  const selector = state.contextMenuSelector;
+
+  if (!selector) {
+    return;
+  }
+
+  const newStyle = {
+    url: state.url,
+    selector,
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    css: `${selector} {\n  ${(state.options as any).defaultCss}\n}`,
+    mode: 'Basic',
+    enabled: true,
+    readability: false,
+  };
+
+  dispatch('addStyle', newStyle);
+};

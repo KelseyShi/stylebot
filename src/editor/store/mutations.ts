@@ -1,6 +1,7 @@
 import * as postcss from 'postcss';
 
 import {
+  Style,
   StylebotOptions,
   StylebotCommands,
   ReadabilitySettings,
@@ -23,6 +24,13 @@ export default {
 
   setEnabled(state: State, enabled: boolean): void {
     state.enabled = enabled;
+  },
+
+  addStyle(state: State, style: Style): void {
+    state.styles.push(style);
+
+    const newCss = `/* ${style.selector} */\n${style.css}`;
+    state.css = `${state.css}${state.css ? '\n\n' : ''}${newCss}`;
   },
 
   setCss(state: State, css: string): void {

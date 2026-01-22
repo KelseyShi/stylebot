@@ -147,6 +147,14 @@ export default {
     commit('setOptions', { ...state.options, basicModeSections });
   },
 
+  addStyle(
+    { state, commit, dispatch }: { state: State; commit: Commit; dispatch: Dispatch },
+    style: Style
+  ): void {
+    commit('addStyle', style);
+    dispatch('applyCss', { css: state.css });
+  },
+
   applyCss(
     { commit, state }: { commit: Commit; state: State },
     { css }: { css: string }

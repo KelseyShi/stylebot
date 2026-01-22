@@ -35,6 +35,10 @@ export type UpdateReader = {
   value: ReadabilitySettings;
 };
 
+export type AddDefaultStyle = {
+  name: 'AddDefaultStyle';
+};
+
 type TabMessage =
   | ToggleStylebot
   | OpenStylebot
@@ -43,6 +47,7 @@ type TabMessage =
   | ApplyStylesToTab
   | TabUpdated
   | GetIsStylebotOpen
-  | UpdateReader;
+  | UpdateReader
+  | AddDefaultStyle;
 
 export default TabMessage;

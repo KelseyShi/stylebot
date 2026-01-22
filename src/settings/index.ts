@@ -8,7 +8,10 @@ import {
 export const defaultOptions: StylebotOptions = {
   mode: 'basic',
   contextMenu: true,
+  defaultCss: '',
   fonts: [
+    'Noto Serif',
+    'Noto Serif SC',
     'Helvetica',
     'Montserrat',
     'Droid Sans',

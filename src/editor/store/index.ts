@@ -2,6 +2,7 @@ import Vue from 'vue';
 import Vuex from 'vuex';
 
 import {
+  Style,
   StylebotOptions,
   StylebotCommands,
   ReadabilitySettings,
@@ -31,6 +32,7 @@ export type State = {
   css: string;
   enabled: boolean;
   readability: boolean;
+  styles: Array<Style>;
 
   activeSelector: string;
   contextMenuSelector: string;
@@ -54,6 +56,7 @@ export default new Vuex.Store<State>({
     enabled: true,
     readability: false,
     url: document.domain,
+    styles: [],
 
     selectors: [],
     activeSelector: '',
